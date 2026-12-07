@@ -5,7 +5,7 @@ projet NetBeans (Java with Ant).
 
 Groupe:
 A : Kyllian De Wit (identifiant GitHub : Kyllian-Dewit-Leduc)
-B : Kadou Fourcade (identifiant GitHub : kadoufml@yahoo.fr)
+B : Kadou Fourcade (identifiant GitHub : Kradou)
 C : Titouan Le bloa (identifiant GitHub : ...)
 
 Lancement:
