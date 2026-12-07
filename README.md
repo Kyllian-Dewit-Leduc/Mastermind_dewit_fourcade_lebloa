@@ -4,7 +4,7 @@ Jeu de Mastermind en Java (console puis interface graphique),
 projet NetBeans (Java with Ant).
 
 Groupe:
-A : Kyllian De Wit (identifiant GitHub : kyllian.dewit-leduc@epfedu.fr)
+A : Kyllian De Wit (identifiant GitHub : Kyllian-Dewit-Leduc)
 B : Kadou Fourcade (identifiant GitHub : kadoufml@yahoo.fr)
 C : Titouan Le bloa (identifiant GitHub : ...)
 
