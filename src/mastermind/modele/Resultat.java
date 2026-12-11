@@ -11,12 +11,12 @@ public class Resultat {
         this.malPlaces = malPlaces;
     }
 
-    /** Nombre de pions de la bonne couleur à la bonne position. */
+    
     public int getBienPlaces() {
         return bienPlaces;
     }
 
-    /** Nombre de pions de la bonne couleur à une autre position. */
+    
     public int getMalPlaces() {
         return malPlaces;
     }
