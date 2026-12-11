@@ -1,8 +1,6 @@
 package mastermind.modele;
 
-/**
- * Résultat d'un essai : nombre de bien placés (BP) et de mal placés (MP).
- */
+
 public class Resultat {
 
     private final int bienPlaces;
