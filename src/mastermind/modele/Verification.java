@@ -2,9 +2,7 @@ package mastermind.modele;
 
 import java.util.Random;
 
-/**
- * Tests des jalons du sujet.
- */
+
 public class Verification {
 
     public static void main(String[] args) {
