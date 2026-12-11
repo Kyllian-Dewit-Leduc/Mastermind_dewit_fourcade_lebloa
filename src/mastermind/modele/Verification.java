@@ -10,6 +10,7 @@ public class Verification {
     public static void main(String[] args) {
         jalon1();
         jalon2();
+        jalon4();
     }
 
     static void jalon1() {
@@ -86,5 +87,48 @@ public class Verification {
         // Une réponse impossible : 3 BP et 1 MP ne peut jamais sortir.
         // Après trois positions exactes, il ne reste qu'une position :
         // si les deux couleurs sont égales on a 4 BP, sinon 3 BP et 0 MP.
+    }
+    /**
+     * Affiche une ligne sous la forme "BRRR / 1 / 2".
+     */
+    static String ligne(Essai e) {
+        return e.getProposition().getCode() + " / "
+                + e.getResultat().getBienPlaces() + " / "
+                + e.getResultat().getMalPlaces();
+    }
+
+    static void jalon4() {
+        System.out.println("=== Jalon 4 ===");
+
+        // Protéger le compteur et le secret
+        // -> ? ? ? ?, puis false / 0, puis true / 1 avec BRRR / 1 / 2
+        Partie p = new Partie(new Combinaison("RBRV"));
+        System.out.println("Secret public : " + p.getSecretRevele());
+        boolean r1 = p.proposer("XYZ");
+        System.out.println("XYZ : " + r1 + " / " + p.getNombreEssais());
+        boolean r2 = p.proposer("b r r r");
+        System.out.println("b r r r : " + r2 + " / " + p.getNombreEssais()
+                + "   ligne 1 : " + ligne(p.getEssai(0)));
+
+        // Gagner au dixième essai -> gagnee / 10 / RBRV, puis false / 10
+        p = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 9; i++) {
+            p.proposer("JJOO");
+        }
+        p.proposer("RBRV");
+        System.out.println(p.getEtat() + " / " + p.getNombreEssais() + " / "
+                + p.getSecretRevele() + "   ligne 10 : " + ligne(p.getEssai(9)));
+        boolean r3 = p.proposer("JJOO");
+        System.out.println("Essai en plus : " + r3 + " / " + p.getNombreEssais());
+
+        // Épuiser les essais -> perdue / 10 / RBRV, lignes 1 et 10 : JJOO / 0 / 0
+        p = new Partie(new Combinaison("RBRV"));
+        for (int i = 0; i < 10; i++) {
+            p.proposer("JJOO");
+        }
+        System.out.println(p.getEtat() + " / " + p.getNombreEssais() + " / "
+                + p.getSecretRevele());
+        System.out.println("ligne 1 : " + ligne(p.getEssai(0))
+                + "   ligne 10 : " + ligne(p.getEssai(9)));
     }
 }
