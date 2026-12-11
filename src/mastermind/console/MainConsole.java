@@ -16,7 +16,7 @@ import mastermind.modele.Partie;
  * @author kyllian
  */
 public class MainConsole {public static void main(String[] args) {
-        // 1. Choisir le secret au démarrage
+        
         boolean demo = args.length > 0
                 && (args[0].equals("-demo") || args[0].equals("–demo"));
         Combinaison secret;
@@ -29,14 +29,13 @@ public class MainConsole {public static void main(String[] args) {
         Partie partie = new Partie(secret);
         Scanner clavier = new Scanner(System.in);
 
-        // 2. Boucle de jeu
+        
         while (true) {
-            // Au début de chaque tour : plateau complet et nombre d'essais
             afficherPlateau(partie);
             System.out.println("Essais utilises : " + partie.getNombreEssais()
                     + " / " + Partie.MAX_ESSAIS);
 
-            // Fin de partie : message, secret, puis on quitte la boucle
+            
             if (partie.estTerminee()) {
                 if (partie.getEtat().equals("gagnee")) {
                     System.out.println("Victoire en " + partie.getNombreEssais() + " essai(s) !");
@@ -47,7 +46,7 @@ public class MainConsole {public static void main(String[] args) {
                 break;
             }
 
-            // Demander une proposition
+            
             System.out.println("Couleurs : R (Rouge), B (Bleu), V (Vert), J (Jaune), O (Orange), M (Mauve)");
             System.out.print("Votre proposition (4 couleurs) : ");
             if (!clavier.hasNextLine()) {
@@ -65,7 +64,7 @@ public class MainConsole {public static void main(String[] args) {
         clavier.close();
     }
 
-    /** Affiche l'en-tête puis les dix lignes du plateau. */
+    
     public static void afficherPlateau(Partie partie) {
         System.out.println("Essai   Proposition   BP   MP");
         for (int i = 0; i < Partie.MAX_ESSAIS; i++) {
@@ -77,7 +76,7 @@ public class MainConsole {public static void main(String[] args) {
         }
     }
 
-    /** Affiche une ligne du plateau. Si essai vaut null, la ligne est libre. */
+    
     static void afficherLigne(int numero, Essai essai) {
         String ligne = String.format("%5d   ", numero);
         if (essai == null) {

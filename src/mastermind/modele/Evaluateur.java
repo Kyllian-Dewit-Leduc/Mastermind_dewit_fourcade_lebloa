@@ -1,9 +1,6 @@
 package mastermind.modele;
 
-/**
- * Calcule le résultat d'une proposition par rapport au secret.
- * Aucun état n'est conservé entre deux appels.
- */
+
 public class Evaluateur {
 
     public static Resultat evaluer(Combinaison secret, Combinaison proposition) {
