@@ -3,43 +3,74 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package mastermind.console;
-import java.util.ArrayList;
+
+import java.util.Random;
+import java.util.Scanner;
 import mastermind.modele.Combinaison;
 import mastermind.modele.Essai;
-import mastermind.modele.Evaluateur;
-import mastermind.modele.Resultat;
+import mastermind.modele.Partie;
 
 
 /**
  *
  * @author kyllian
  */
-public class MainConsole {
-
-    public static void main(String[] args) {
-        // Démonstration du jalon 3 (remplacée par le vrai jeu au jalon 5)
-        Combinaison secret = new Combinaison("RBRV");
-        ArrayList<Essai> liste = new ArrayList<Essai>();
-        String[] codes = {"JJOO", "RRRR", "BRRR"};
-
-        for (int i = 0; i < codes.length; i++) {
-            Combinaison proposition = new Combinaison(codes[i]);
-            Resultat resultat = Evaluateur.evaluer(secret, proposition);
-            liste.add(new Essai(proposition, resultat));
+public class MainConsole {public static void main(String[] args) {
+        // 1. Choisir le secret au démarrage
+        boolean demo = args.length > 0
+                && (args[0].equals("-demo") || args[0].equals("–demo"));
+        Combinaison secret;
+        if (demo) {
+            secret = new Combinaison("RBRV");
+        } else {
+            secret = Combinaison.tirer(new Random());
         }
 
-        // Test : relire la deuxième ligne -> RRRR / 2 / 0
-        Essai deux = liste.get(1);
-        System.out.println("Ligne 2 : " + deux.getProposition().getCode() + " / "
-                + deux.getResultat().getBienPlaces() + " / "
-                + deux.getResultat().getMalPlaces());
-        System.out.println();
+        Partie partie = new Partie(secret);
+        Scanner clavier = new Scanner(System.in);
 
-        // Test : afficher les dix lignes du plateau
+        // 2. Boucle de jeu
+        while (true) {
+            // Au début de chaque tour : plateau complet et nombre d'essais
+            afficherPlateau(partie);
+            System.out.println("Essais utilises : " + partie.getNombreEssais()
+                    + " / " + Partie.MAX_ESSAIS);
+
+            // Fin de partie : message, secret, puis on quitte la boucle
+            if (partie.estTerminee()) {
+                if (partie.getEtat().equals("gagnee")) {
+                    System.out.println("Victoire en " + partie.getNombreEssais() + " essai(s) !");
+                } else {
+                    System.out.println("Perdu !");
+                }
+                System.out.println("Le secret etait : " + partie.getSecretRevele());
+                break;
+            }
+
+            // Demander une proposition
+            System.out.println("Couleurs : R (Rouge), B (Bleu), V (Vert), J (Jaune), O (Orange), M (Mauve)");
+            System.out.print("Votre proposition (4 couleurs) : ");
+            if (!clavier.hasNextLine()) {
+                System.out.println();
+                System.out.println("Entree fermee, fin du programme.");
+                break;
+            }
+            String saisie = clavier.nextLine();
+
+            if (!partie.proposer(saisie)) {
+                System.out.println("Entrez quatre couleurs parmi R, B, V, J, O, M");
+            }
+            System.out.println();
+        }
+        clavier.close();
+    }
+
+    /** Affiche l'en-tête puis les dix lignes du plateau. */
+    public static void afficherPlateau(Partie partie) {
         System.out.println("Essai   Proposition   BP   MP");
-        for (int i = 0; i < 10; i++) {
-            if (i < liste.size()) {
-                afficherLigne(i + 1, liste.get(i));
+        for (int i = 0; i < Partie.MAX_ESSAIS; i++) {
+            if (i < partie.getNombreEssais()) {
+                afficherLigne(i + 1, partie.getEssai(i));
             } else {
                 afficherLigne(i + 1, null);
             }
