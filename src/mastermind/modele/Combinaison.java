@@ -2,8 +2,7 @@ package mastermind.modele;
 
 import java.util.Random;
 
-/**
- */
+
 public class Combinaison {
 
     

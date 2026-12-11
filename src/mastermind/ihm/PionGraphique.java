@@ -20,7 +20,7 @@ public class PionGraphique extends JLabel {
         afficher("");
     }
 
-    /** Couleur de fond associée à un code. */
+  
     public static Color fond(String code) {
         switch (code) {
             case "R": return new Color(159, 55, 68);
@@ -33,13 +33,11 @@ public class PionGraphique extends JLabel {
         }
     }
 
-    /** Couleur du texte : noir sur fond clair, blanc sur fond foncé. */
     public static Color encre(String code) {
         return code.isEmpty() || "J".equals(code) || "O".equals(code)
                 ? Color.BLACK : Color.WHITE;
     }
 
-    /** Affiche le pion du code donné, ou un point pour un emplacement libre. */
     public void afficher(String code) {
         setText(code.isEmpty() ? "." : code);
         setForeground(encre(code));

@@ -16,14 +16,14 @@ import mastermind.modele.Partie;
 public class TestGraphique {
 
     public static void main(String[] args) {
-        // Étape 2 : un pion jaune "J", puis un emplacement libre "."
+        
         PionGraphique pion = new PionGraphique();
         pion.afficher("J");
         JOptionPane.showMessageDialog(null, pion, "Pion J", JOptionPane.PLAIN_MESSAGE);
         pion.afficher("");
         JOptionPane.showMessageDialog(null, pion, "Pion vide", JOptionPane.PLAIN_MESSAGE);
 
-        // Étape 3 : une ligne jouée (JJOO -> 0 et 0) et une ligne vide
+        
         Partie partie = new Partie(new Combinaison("RBRV"));
         partie.proposer("JJOO");
         LigneGraphique ligne1 = new LigneGraphique(1);

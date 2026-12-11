@@ -1,9 +1,6 @@
 package mastermind.ihm;
 
-/**
- * Lance la fenêtre du Mastermind.
- * Argument -demo : secret fixe RBRV.
- */
+
 public class MainGraphique {
 
     public static void main(String[] args) {

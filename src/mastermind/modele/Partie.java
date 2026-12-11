@@ -34,7 +34,7 @@ public class Partie {
         Resultat resultat = Evaluateur.evaluer(secret, proposition);
         essais.add(new Essai(proposition, resultat));
 
-        // On décide après l'enregistrement : d'abord la victoire, puis la défaite
+       
         if (resultat.getBienPlaces() == 4) {
             etat = "gagnee";
         } else if (getNombreEssais() == MAX_ESSAIS) {

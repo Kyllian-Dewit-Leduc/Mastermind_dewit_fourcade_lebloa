@@ -29,7 +29,6 @@ public class LigneGraphique extends JPanel {
         add(mp);
     }
 
-    /** Affiche un essai, ou une ligne vide si essai vaut null. */
     public void afficher(Essai essai) {
         for (int i = 0; i < pions.length; i++) {
             String code = essai == null ? "" : essai.getProposition().couleurA(i);
